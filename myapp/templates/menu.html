@@ -1,0 +1,227 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %} Feane – Menu{% endblock %}
+{% block extra_css %}
+<link rel="icon" href="{% static 'images/favicon.png' %}">
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #222831;
+    --dark: #0c1013;
+    --accent: #ffbe33;
+    --soft: #f1f2f3;
+    --white: #ffffff;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Open Sans", sans-serif; color: var(--ink); background: var(--white); }
+  a { text-decoration: none; color: inherit; }
+  .script { font-family: "Dancing Script", cursive; }
+ 
+  /* ---------- Header ---------- */
+  header { background: linear-gradient(90deg, var(--dark), var(--ink)); color: var(--white); }
+  .nav { max-width: 1200px; margin: auto; padding: 20px 24px; display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+  .logo { font-size: 2rem; }
+  .links { display: flex; gap: 32px; list-style: none; }
+  .links a:hover, .links a.active { color: var(--accent); }
+  .order-btn { background: var(--accent); color: var(--white); padding: 12px 36px; border-radius: 50px; }
+ 
+  /* ---------- Menu ---------- */
+  .menu { max-width: 1200px; margin: auto; padding: 80px 24px; }
+  .menu h2 { font-size: 3rem; text-align: center; font-weight: 600; }
+  .filters { display: flex; justify-content: center; gap: 8px; margin: 40px 0 56px; flex-wrap: wrap; list-style: none; }
+  .filters button { font: inherit; font-size: 1.05rem; border: 0; background: none; padding: 10px 28px; border-radius: 50px; cursor: pointer; color: var(--ink); }
+  .filters button.active { background: var(--ink); color: var(--white); }
+  .filters button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+ 
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 38px; }
+  .card { background: var(--ink); color: var(--white); border-radius: 20px; overflow: hidden; }
+  .card.hide { display: none; }
+  .thumb { background: var(--soft); height: 265px; display: grid; place-items: center; border-bottom-left-radius: 90px; }
+  .thumb img { max-width: 60%; max-height: 190px; object-fit: contain; }
+  .body { padding: 28px 30px 30px; }
+  .body h3 { font-size: 1.4rem; margin-bottom: 8px; }
+  .body p { line-height: 1.6; }
+  .row { display: flex; justify-content: space-between; align-items: center; margin-top: 24px; }
+  .cart { width: 50px; height: 50px; border-radius: 50%; border: 0; background: var(--accent); color: var(--white); cursor: pointer; display: grid; place-items: center; }
+  .cart svg { width: 22px; height: 22px; fill: currentColor; }
+  .more { display: block; width: max-content; margin: 56px auto 0; background: var(--accent); color: var(--white); padding: 14px 48px; border-radius: 50px; }
+ 
+  /* ---------- Footer ---------- */
+  footer { background: var(--ink); color: var(--white); text-align: center; padding: 80px 24px 40px; }
+  .cols { max-width: 1100px; margin: auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 40px; }
+  footer h4 { font-size: 2rem; font-weight: 600; margin-bottom: 20px; }
+  footer p { line-height: 1.7; margin-bottom: 12px; }
+  .copy { margin-top: 64px; line-height: 2; }
+ 
+  @media (max-width: 700px) { .links { gap: 18px; } .menu h2 { font-size: 2.3rem; } }
+  .no-products {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 40px;
+    color: var(--ink);
+}
+
+.no-products h3 {
+    font-size: 24px;
+    margin-bottom: 10px;
+}
+
+.no-products p {
+    font-size: 16px;
+}
+</style>
+
+{% endblock %}
+
+
+{% block content %}
+ 
+<section class="menu">
+{% if search_query %}
+    <h2 class="script">Search Results for "{{ search_query }}"</h2>
+{% else %}
+    <h2 class="script">Our Menu</h2>
+{% endif %}
+
+ <ul class="filters">
+    <li>
+        <a href="{% url 'menu' %}"
+           class="{% if active_category == 'all' %}active{% endif %}">
+           All
+        </a>
+    </li>
+
+    <li>
+        <a href="{% url 'menu' %}?category=burger"
+           class="{% if active_category == 'burger' %}active{% endif %}">
+           Burger
+        </a>
+    </li>
+
+    <li>
+        <a href="{% url 'menu' %}?category=pizza"
+           class="{% if active_category == 'pizza' %}active{% endif %}">
+           Pizza
+        </a>
+    </li>
+
+    <li>
+        <a href="{% url 'menu' %}?category=pasta"
+           class="{% if active_category == 'pasta' %}active{% endif %}">
+           Pasta
+        </a>
+    </li>
+
+    <li>
+        <a href="{% url 'menu' %}?category=fries"
+           class="{% if active_category == 'fries' %}active{% endif %}">
+           Fries
+        </a>
+    </li>
+</ul>
+ 
+
+  
+<div class="grid">
+
+    {% for product in products %}
+
+    <article class="card"
+             data-category="{{ product.category.name|lower }}">
+
+        <div class="thumb">
+            {% if product.image %}
+                <img src="{{ product.image.url }}"
+                     alt="{{ product.name }}">
+            {% endif %}
+        </div>
+
+        <div class="body">
+
+            <h3>{{ product.name }}</h3>
+
+            <p>{{ product.description }}</p>
+
+            <div class="row">
+
+                <span>₹{{ product.price }}</span>
+
+                <form method="POST"
+                      action="{% url 'add_to_cart' product.id %}">
+
+                    {% csrf_token %}
+
+                    <button type="submit"
+                            class="cart"
+                            aria-label="Add {{ product.name }} to cart">
+
+                        <svg viewBox="0 0 24 24">
+                            <path d="M7 18a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm10 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM1 2v2h2l3.6 7.6-1.4 2.4A2 2 0 0 0 7 17h12v-2H7.4l1.1-2h7.5a2 2 0 0 0 1.7-1l3.6-6.5A1 1 0 0 0 20.4 4H5.2l-.9-2H1z"/>
+                        </svg>
+
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </article>
+
+    {% empty %}
+
+    <div class="no-products">
+        <h3>No food items found!</h3>
+        <p>Try searching for another food item.</p>
+    </div>
+
+    {% endfor %}
+
+</div>
+
+  <a href="{% url 'menu' %}" class="more">View More</a>
+</section>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const buttons = document.querySelectorAll(".filters button");
+    const cards = document.querySelectorAll(".card");
+
+    buttons.forEach(button => {
+
+        button.addEventListener("click", function () {
+
+            buttons.forEach(btn =>
+                btn.classList.remove("active")
+            );
+
+            this.classList.add("active");
+
+            const filter = this.dataset.filter;
+
+            cards.forEach(card => {
+
+                const category = card.dataset.category
+                    .toLowerCase()
+                    .trim();
+
+                if (filter === "all" || category === filter) {
+                    card.classList.remove("hide");
+                } else {
+                    card.classList.add("hide");
+                }
+
+            });
+
+        });
+
+    });
+
+});
+</script>
+{% endblock %}

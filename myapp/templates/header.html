@@ -1,0 +1,90 @@
+
+{% load static %}
+
+<header>
+    <nav class="nav">
+
+        <!-- Logo -->
+        <a href="{% url 'home' %}" class="logo script">
+            Feane
+        </a>
+
+        <!-- Main Navigation -->
+        <ul class="links">
+
+            <li>
+                <a href="{% url 'home' %}">HOME</a>
+            </li>
+
+            <li>
+                <a href="{% url 'menu' %}">MENU</a>
+            </li>
+
+            <li>
+                <a href="{% url 'about' %}">ABOUT</a>
+            </li>
+
+            <li>
+                <a href="{% url 'book' %}">BOOK TABLE</a>
+            </li>
+
+        </ul>
+
+        <!-- Customer Options -->
+        <div class="nav-actions">
+
+            {% if user.is_authenticated %}
+
+                <a href="{% url 'cart' %}" class="nav-link">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                    My Cart
+                </a>
+
+              
+              <form method="POST" action="{% url 'logout' %}" class="logout-form">
+                   {% csrf_token %}
+                   <button type="submit" class="nav-link logout-btn">
+                    Logout
+                </button>
+             </form>
+             
+            {% else %}
+
+                <a href="{% url 'login' %}" class="nav-link">
+                    <i class="fa-solid fa-user"></i>
+                    Login
+                </a>
+
+                <a href="{% url 'register' %}" class="nav-link">
+                    Register
+                </a>
+
+            {% endif %}
+
+            <!-- Search Form -->
+            <form method="GET"
+                  action="{% url 'menu' %}"
+                  class="search-form">
+
+                <input
+                    type="search"
+                    name="q"
+                    placeholder="Search food..."
+                    value="{{ request.GET.q|default:'' }}"
+                >
+
+                <button type="submit">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </button>
+
+            </form>
+
+            <!-- Order Online -->
+            <a href="{% url 'menu' %}" class="order-btn">
+                Order Online
+            </a>
+
+        </div>
+
+    </nav>
+</header>

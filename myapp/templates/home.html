@@ -1,0 +1,187 @@
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}
+Feane | Restaurant
+{% endblock %}
+
+
+{% block extra_css %}
+
+<link rel="stylesheet" href="{% static 'css/home.css' %}">
+
+
+
+{% endblock %}
+
+
+{% block content %}
+
+<!-- HERO SECTION -->
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <!-- Slide 1 -->
+        <div class="hero-text slide active">
+            <h1>Fast Food</h1>
+
+            <p>
+                Hungry? Order your favorite burgers and fries online
+                and get them fresh, hot and fast at your door.
+            </p>
+
+            <a href="{% url 'menu' %}" class="order-btn">
+                Order Now
+            </a>
+        </div>
+
+        <!-- Slide 2 -->
+        <div class="hero-text slide">
+            <h1>Juicy Burgers, Made Fresh</h1>
+
+            <p>
+                Grilled to order and stacked high with crisp lettuce,
+                ripe tomato and melted cheese.
+            </p>
+
+            <a href="{% url 'menu' %}" class="order-btn">
+                Order Now
+            </a>
+        </div>
+
+        <!-- Slide 3 -->
+        <div class="hero-text slide">
+            <h1>Hot Pizza, Ready to Share</h1>
+
+            <p>
+                Stone-baked crusts with bubbling cheese and your
+                favorite toppings, ready in minutes.
+            </p>
+
+            <a href="{% url 'menu' %}" class="order-btn">
+                Order Now
+            </a>
+        </div>
+
+    </div>
+
+    <!-- Slider dots -->
+
+    <div class="slider-dots">
+        <span class="selected" role="button" aria-label="Show slide 1"></span>
+        <span role="button" aria-label="Show slide 2"></span>
+        <span role="button" aria-label="Show slide 3"></span>
+    </div>
+
+</section>
+
+
+<!-- OFFERS SECTION -->
+
+<section class="offers">
+
+    <div class="offer-card">
+
+        <div class="offer-image">
+            <img src="{% static 'images/o1.jpg' %}"
+                 alt="Burger offer">
+        </div>
+
+        <div class="offer-details">
+
+            <h2>Tasty Thursdays</h2>
+
+            <h3>20% <small>Off</small></h3>
+
+            <a href="{% url 'menu' %}" class="order-btn">
+                Order Now
+                <i class="fa fa-shopping-cart"></i>
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <div class="offer-card">
+
+        <div class="offer-image">
+            <img src="{% static 'images/o2.jpg' %}"
+                 alt="Pizza offer">
+        </div>
+
+        <div class="offer-details">
+
+            <h2>Pizza Days</h2>
+
+            <h3>15% <small>Off</small></h3>
+
+            <a href="{% url 'menu' %}" class="order-btn">
+                Order Now
+                <i class="fa fa-shopping-cart"></i>
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}
+
+
+{% block extra_js %}
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    var slides = document.querySelectorAll(".hero-text.slide");
+    var dots = document.querySelectorAll(".slider-dots span");
+
+    if (slides.length === 0 || dots.length === 0) {
+        return;
+    }
+
+    var current = 0;
+    var timer;
+
+    function go(i) {
+
+        slides[current].classList.remove("active");
+        dots[current].classList.remove("selected");
+
+        current = (i + slides.length) % slides.length;
+
+        slides[current].classList.add("active");
+        dots[current].classList.add("selected");
+    }
+
+    function start() {
+        timer = setInterval(function () {
+            go(current + 1);
+        }, 4000);
+    }
+
+    function restart() {
+        clearInterval(timer);
+        start();
+    }
+
+    dots.forEach(function (dot, i) {
+
+        dot.addEventListener("click", function () {
+            go(i);
+            restart();
+        });
+
+    });
+
+    start();
+
+});
+</script>
+
+{% endblock %}

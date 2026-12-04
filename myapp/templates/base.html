@@ -1,0 +1,263 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>{% block title %}Feane Restaurant{% endblock %}</title>
+
+    <!-- Favicon -->
+    <link rel="icon" href="{% static 'images/favicon.png' %}">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Open+Sans:wght@400;600&display=swap"
+          rel="stylesheet">
+
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <!-- Common CSS -->
+    <style>
+
+        :root {
+            --ink: #222831;
+            --dark: #0c1013;
+            --accent: #ffbe33;
+            --soft: #f1f2f3;
+            --white: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: "Open Sans", sans-serif;
+            color: var(--ink);
+            background: var(--white);
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .script {
+            font-family: "Dancing Script", cursive;
+        }
+
+        /* HEADER */
+
+        header {
+            background: linear-gradient(90deg, var(--dark), var(--ink));
+            color: var(--white);
+        }
+
+        .nav {
+            max-width: 1500px;
+            margin: auto;
+            padding: 20px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 2rem;
+            color: white;
+        }
+
+        .links {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+            list-style: none;
+        }
+
+        .links a {
+            color: white;
+            transition: 0.3s;
+        }
+
+        .links a:hover,
+        .links a.active {
+            color: var(--accent);
+        }
+
+        /* CUSTOMER OPTIONS */
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 18px;
+            flex-wrap: wrap;
+        }
+
+        .nav-link {
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .nav-link:hover {
+            color: var(--accent);
+        }
+
+        .welcome-user {
+            color: white;
+            font-size: 13px;
+        }
+
+        /* SEARCH */
+
+        .search-form {
+            display: flex;
+            align-items: center;
+            background: white;
+            border-radius: 25px;
+            overflow: hidden;
+            height: 38px;
+        }
+
+        .search-form input {
+            width: 120px;
+            border: none;
+            outline: none;
+            padding: 8px 12px;
+            font-size: 13px;
+        }
+
+        .search-form button {
+            background: var(--accent);
+            color: white;
+            border: none;
+            height: 38px;
+            width: 40px;
+            cursor: pointer;
+        }
+
+        .search-form button:hover {
+            background: #e69c00;
+        }
+
+        /* ORDER BUTTON */
+
+        .order-btn {
+            background: var(--accent);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 50px;
+            display: inline-block;
+            transition: 0.3s;
+        }
+
+        .order-btn:hover {
+            background: #e69c00;
+            color: white;
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: var(--ink);
+            color: white;
+            text-align: center;
+            padding: 80px 24px 40px;
+        }
+
+        .cols {
+            max-width: 1100px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 40px;
+        }
+
+        footer h4 {
+            font-size: 2rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        footer p {
+            line-height: 1.7;
+            margin-bottom: 12px;
+        }
+
+        .copy {
+            margin-top: 64px;
+            line-height: 2;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 900px) {
+
+            .nav {
+                justify-content: center;
+            }
+
+            .nav-actions {
+                width: 100%;
+            }
+
+            .links {
+                gap: 18px;
+            }
+        }
+
+        @media (max-width: 600px) {
+
+            .nav {
+                flex-direction: column;
+            }
+
+            .links {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .nav-actions {
+                justify-content: center;
+            }
+
+            .search-form input {
+                width: 100px;
+            }
+        }
+
+    </style>
+
+    <!-- Page-specific CSS -->
+    {% block extra_css %}
+    {% endblock %}
+
+</head>
+
+<body>
+
+    {% include 'header.html' %}
+
+    <main>
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    {% include 'footer.html' %}
+
+    <!-- Page-specific JavaScript -->
+    {% block extra_js %}
+    {% endblock %}
+
+</body>
+</html>

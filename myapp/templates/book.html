@@ -1,0 +1,168 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Feane – Book a Table</title>
+<link rel="icon" href="{% static 'images/favicon.png' %}">
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #222831;
+    --dark: #0c1013;
+    --accent: #ffbe33;
+    --line: #b9bcc0;
+    --white: #ffffff;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Open Sans", sans-serif; color: var(--ink); background: var(--white); }
+  a { text-decoration: none; color: inherit; }
+  .script { font-family: "Dancing Script", cursive; }
+
+  /* ---------- Header ---------- */
+  header { background: linear-gradient(90deg, var(--dark), var(--ink)); color: var(--white); }
+  .nav { max-width: 1200px; margin: auto; padding: 20px 24px; display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+  .logo { font-size: 2rem; }
+  .links { display: flex; gap: 32px; list-style: none; }
+  .links a:hover, .links a.active { color: var(--accent); }
+  .order-btn { background: var(--accent); color: var(--white); padding: 12px 36px; border-radius: 50px; }
+
+  /* ---------- Booking section ---------- */
+  .book { max-width: 1200px; margin: auto; padding: 90px 24px; }
+  .book h2 { font-size: 3rem; font-weight: 600; margin-bottom: 40px; }
+  .book-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 38px; align-items: start; }
+
+  .field { margin-bottom: 30px; }
+  .field input, .field select {
+    width: 100%; height: 62px; padding: 0 30px; font: inherit; font-size: 1.1rem;
+    color: var(--ink); background: var(--white); border: 1px solid var(--line); border-radius: 4px;
+  }
+  .field input::placeholder { color: var(--ink); opacity: 1; }
+  .field input:focus, .field select:focus { outline: 3px solid var(--accent); outline-offset: 0; border-color: var(--accent); }
+  .errors { color: #b3261e; font-size: .9rem; margin-top: 6px; }
+
+  .submit { margin-top: 10px; border: 0; cursor: pointer; font: inherit; font-size: 1.1rem; text-transform: uppercase;
+    background: var(--accent); color: var(--white); padding: 16px 68px; border-radius: 50px; }
+  .submit:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+  .message { background: #e8f6ec; color: #1b5e30; padding: 14px 20px; border-radius: 6px; margin-bottom: 28px; }
+
+  .map { border-radius: 14px; overflow: hidden; height: 431px; background: #e5e7e9; }
+  .map iframe { width: 100%; height: 100%; border: 0; display: block; }
+
+  /* ---------- Footer ---------- */
+  footer { background: var(--ink); color: var(--white); text-align: center; padding: 80px 24px 40px; }
+  .cols { max-width: 1100px; margin: auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 40px; }
+  footer h4 { font-size: 2rem; font-weight: 600; margin-bottom: 20px; }
+  footer p { line-height: 1.7; margin-bottom: 12px; }
+  .copy { margin-top: 64px; line-height: 2; }
+
+  @media (max-width: 800px) {
+    .book-grid { grid-template-columns: 1fr; }
+    .map { height: 320px; }
+    .book h2 { font-size: 2.3rem; }
+    .links { gap: 18px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="nav">
+    <a href="{% url 'home' %}" class="logo script">Feane</a>
+    <ul class="links">
+      <li><a href="{% url 'home' %}">HOME</a></li>
+      <li><a href="{% url 'menu' %}">MENU</a></li>
+      <li><a href="{% url 'about' %}">ABOUT</a></li>
+      <li><a href="{% url 'book' %}" class="active">BOOK TABLE</a></li>
+    </ul>
+    <a href="{% url 'menu' %}" class="order-btn">Order Online</a>
+  </nav>
+</header>
+
+<section class="book">
+  <h2 class="script">Book A Table</h2>
+
+  {% if messages %}
+    {% for message in messages %}
+      <div class="alert alert-info">{{ message }}</div>
+    {% endfor %}
+  {% endif %}
+
+  <div class="book-grid">
+    <form method="post" action="{% url 'book' %}">
+      {% csrf_token %}
+
+      <div class="field">
+        <input type="text" name="name" placeholder="Your Name" aria-label="Your name" required>
+      </div>
+
+      <div class="field">
+        <input type="tel" name="phone" placeholder="Phone Number" aria-label="Phone number" required>
+      </div>
+
+      <div class="field">
+        <input type="email" name="email" placeholder="Your Email" aria-label="Your email" required>
+      </div>
+
+      <div class="field">
+        <select name="persons" aria-label="Number of persons" required>
+          <option value="" selected disabled>How many persons?</option>
+          <option value="1">1</option>
+          <option value="2">2</option>
+          <option value="3">3</option>
+          <option value="4">4</option>
+          <option value="5">5</option>
+          <option value="6">6 or more</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <input type="date" name="booking_date" aria-label="Booking date" required>
+      </div>
+
+      <button type="submit" class="submit">Book Now</button>
+    </form>
+
+    <!-- Free Google Maps embed: no API key needed. Replace the q= value with your restaurant address. -->
+    <div class="map">
+      <iframe
+        title="Restaurant location"
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        src="https://maps.google.com/maps?q=Kochi%2C%20Kerala&amp;z=14&amp;output=embed"></iframe>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="cols">
+    <div>
+      <h4 class="script">Contact Us</h4>
+      <p>Location</p>
+      <p>Call +91 9207174532</p>
+      <p>feane@gmail.com</p>
+    </div>
+    <div>
+      <h4 class="script">Feane</h4>
+      <p>
+         Have a question or craving something delicious? Contact us today! We're always ready to serve you with fresh food, friendly service, and a smile.
+      </p>
+    </div>
+    <div>
+      <h4 class="script">Opening Hours</h4>
+      <p>Everyday</p>
+      <p>10.00 Am - 10.00 Pm</p>
+    </div>
+  </div>
+  <p class="copy">© 2026 All Rights Reserved<br>Feane Restaurant</p>
+</footer>
+
+<script>
+  // Don't allow booking dates in the past
+  const dateInput = document.querySelector('input[type="date"]');
+  dateInput.min = new Date().toISOString().split("T")[0];
+</script>
+</body>
+</html>

@@ -1,0 +1,138 @@
+[
+{
+  "model": "myapp.category",
+  "pk": 1,
+  "fields": {
+    "name": "pizza"
+  }
+},
+{
+  "model": "myapp.category",
+  "pk": 2,
+  "fields": {
+    "name": "Burger"
+  }
+},
+{
+  "model": "myapp.category",
+  "pk": 3,
+  "fields": {
+    "name": "Pasta"
+  }
+},
+{
+  "model": "myapp.category",
+  "pk": 4,
+  "fields": {
+    "name": "Fries"
+  }
+},
+{
+  "model": "myapp.product",
+  "pk": 1,
+  "fields": {
+    "category": 1,
+    "name": "Paneer Tikka Pizza",
+    "description": "Spicy paneer cubes, onions, capsicum, and delicious Indian-style seasoning.",
+    "price": "150.00",
+    "image": "products/f1.png",
+    "available": true
+  }
+},
+{
+  "model": "myapp.product",
+  "pk": 2,
+  "fields": {
+    "category": 2,
+    "name": "BBQ Chicken Burger",
+    "description": "Grilled chicken coated in smoky barbecue sauce with fresh lettuce.",
+    "price": "159.00",
+    "image": "products/f2.png",
+    "available": true
+  }
+},
+{
+  "model": "myapp.product",
+  "pk": 3,
+  "fields": {
+    "category": 1,
+    "name": "Veggie Supreme Pizza",
+    "description": "Loaded with fresh onions, capsicum, tomatoes, olives, basil leaves, and cheese.",
+    "price": "149.00",
+    "image": "products/f3.png",
+    "available": true
+  }
+},
+{
+  "model": "myapp.product",
+  "pk": 4,
+  "fields": {
+    "category": 3,
+    "name": "Vegetable Pasta",
+    "description": "Fresh vegetables tossed with pasta, flavorful sauces, and aromatic herbs.",
+    "price": "119.00",
+    "image": "products/f4.png",
+    "available": true
+  }
+},
+{
+  "model": "myapp.product",
+  "pk": 5,
+  "fields": {
+    "category": 4,
+    "name": "Classic French Fries",
+    "description": "Crispy golden potato fries, lightly salted and served hot for a perfect snack.",
+    "price": "89.00",
+    "image": "products/f5.png",
+    "available": true
+  }
+},
+{
+  "model": "myapp.product",
+  "pk": 6,
+  "fields": {
+    "category": 1,
+    "name": "Farmhouse Pizza",
+    "description": "A delicious combination of mushrooms, onions, capsicum, tomatoes, and cheese.",
+    "price": "180.00",
+    "image": "products/f6.png",
+    "available": true
+  }
+},
+{
+  "model": "myapp.product",
+  "pk": 7,
+  "fields": {
+    "category": 2,
+    "name": "Crispy Veg Burge",
+    "description": "Crunchy vegetable patty topped with fresh lettuce and creamy mayonnaise.",
+    "price": "99.00",
+    "image": "products/f7.png",
+    "available": true
+  }
+},
+{
+  "model": "myapp.product",
+  "pk": 8,
+  "fields": {
+    "category": 2,
+    "name": "Classic Veg Burger",
+    "description": "Fresh vegetables, crispy lettuce, and delicious sauce in a soft toasted bun.",
+    "price": "89.00",
+    "image": "products/f8.png",
+    "available": true
+  }
+},
+{
+  "model": "myapp.product",
+  "pk": 9,
+  "fields": {
+    "category": 3,
+    "name": "Pink Sauce Pasta",
+    "description": "A delightful blend of creamy white sauce and tangy red sauce with Italian herbs.",
+    "price": "119.00",
+    "image": "products/f9.png",
+    "available": true
+  }
+}
+]
